@@ -1822,39 +1822,20 @@ After writing `analysis/15_deep_physics_probing.md`:
 
 **Process:**
 
-### Step 0: Findings Review Gate (MANDATORY — do NOT skip)
-
-**Stage 13 MUST NOT generate the review report until the user has reviewed and approved the candidate findings.** The user decides which findings become comments in the final report. The reviewer's job is to present all candidate findings clearly; the user's job is to curate.
-
-**Procedure:**
-
-1. **Compile all candidate findings** from every analysis stage (3-15). Include:
-   - Every issue from Stage 3 (proofreading)
-   - Every formula concern from Stage 4
-   - Every derivation gap from Stage 5
-   - Every numerical concern from Stage 6
-   - Every logic issue from Stage 7
-   - Every physics concern from Stage 8
-   - Every literature/novelty issue from Stage 9
-   - Every code/reproducibility concern from Stage 11
-   - Every figure issue from Stage 12
-   - Every completeness gap from Stage 14 (Missing Elements list)
-   - Every probing question the user promoted from Stage 15
-
-2. **Present the complete list to the user** in a compact format:
-   - One line per finding: ID, short description, severity assessment, source stage
-   - Do NOT dump full analysis files — summarize
-   - Group by rough severity for readability
-
-3. **The user responds with which findings to include.** Only the selected findings go into the review report. The rest remain in analysis documents as internal notes.
-
-4. **After the user's selection:** proceed to Step 1 (severity classification), but only for selected findings.
-
-**Why this gate exists:** The reviewer agent tends to be biased toward "error detection" and may miss completeness gaps (missing examples, missing data, missing validation). It can also fabricate errors that are not actually present. The user's domain expertise is the final filter. This gate also prevents findings from Stage 14 (Completeness Analysis) from silently dropping out during aggregation.
-
 ### Step 1: Issue Aggregation
 
-Collect every issue, problem, concern, and observation from all Stage 3-15 outputs that the user selected in Step 0. Create a master issue list.
+Collect every issue, problem, concern, and observation from all Stage 3-15 outputs. Create a master issue list. Include:
+- Every issue from Stage 3 (proofreading)
+- Every formula concern from Stage 4
+- Every derivation gap from Stage 5
+- Every numerical concern from Stage 6
+- Every logic issue from Stage 7
+- Every physics concern from Stage 8
+- Every literature/novelty issue from Stage 9
+- Every code/reproducibility concern from Stage 11
+- Every figure issue from Stage 12
+- Every completeness gap from Stage 14 (Missing Elements list)
+- Every probing question the user promoted from Stage 15
 
 ### Step 2: Severity Classification
 
@@ -1866,7 +1847,24 @@ Classify each issue into exactly one of three levels:
 | **Major** | Significantly affects the strength, completeness, or interpretation of the paper's claims. Should be addressed before publication. | Missing convergence tests; unjustified approximation; unsupported claim; contradictory data; missing key reference; unreproducible numerical result with >5% discrepancy |
 | **Minor** | Presentation issues, suggestions for improvement, clarifications. Does not affect the scientific validity of the paper. | Spelling errors; unclear figure label; undefined abbreviation; missing error bar discussion for non-central quantity; suggestion for additional analysis |
 
-### Step 3: Rubric Scoring
+### Step 3: Findings Review Gate (MANDATORY — do NOT skip)
+
+**Stage 13 MUST NOT generate the review report until the user has reviewed and approved the classified findings.** The user decides which findings become comments in the final report. Present the findings with their severity classifications — the user cannot make informed choices without knowing which issues are Critical vs Minor.
+
+**Procedure:**
+
+1. **Present the classified master issue list to the user** in a compact format:
+   - One line per finding: ID, short description, severity (from Step 2), source stage
+   - Do NOT dump full analysis files — summarize
+   - Group by severity for readability (Critical first, then Major, then Minor)
+
+2. **The user responds with which findings to include.** Only the selected findings go into the review report. The rest remain in analysis documents as internal notes.
+
+3. **After the user's selection:** proceed to Step 4 (Rubric Scoring), but only for selected findings.
+
+**Why this gate exists:** The reviewer agent tends to be biased toward "error detection" and may miss completeness gaps (missing examples, missing data, missing validation). It can also fabricate errors that are not actually present. The user's domain expertise is the final filter. This gate also prevents findings from Stage 14 (Completeness Analysis) from silently dropping out during aggregation.
+
+### Step 4: Rubric Scoring
 
 Score the paper on each rubric dimension (1-5 scale) using the rubrics in `rubrics/`. Typical dimensions:
 
@@ -1879,7 +1877,7 @@ Score the paper on each rubric dimension (1-5 scale) using the rubrics in `rubri
 
 Each score must be justified with specific evidence from the analysis stages.
 
-### Step 4: Journal Fit Assessment
+### Step 5: Journal Fit Assessment
 
 Do NOT just compare rubric scores against thresholds. A paper can technically meet a journal's numerical bar but still not "feel" like a paper from that journal. Make a qualitative assessment:
 
@@ -1904,7 +1902,7 @@ This becomes the core of the Overall Assessment in the final report. It should:
 - State whether this level matches the journal's expectations
 - If recommending a different journal: suggest which one and why
 
-### Step 5: Recommendation Determination
+### Step 6: Recommendation Determination
 
 Based on severity classification, rubric scores, journal fit assessment, and journal thresholds, determine:
 
@@ -1915,7 +1913,7 @@ Based on severity classification, rubric scores, journal fit assessment, and jou
 | **Major Revision** | One or more critical issues that require substantial new work to resolve, OR multiple major issues that collectively weaken the paper |
 | **Reject** | Fatal critical issue(s) that cannot be resolved without fundamentally redoing the work, OR paper clearly below journal standards, OR paper is technically sound but belongs in a different (lower-tier or more specialized) journal |
 
-### Step 6: Generate Review Report
+### Step 7: Generate Review Report
 
 Write the final review report in `report/review.md`. **Follow the reviewer's established style** as documented in `reviewer_memory/`.
 
